@@ -39,8 +39,16 @@ export async function edit(id: string, payload: TaskEditPayload) {
       throw new NotFoundError("Task not found");
     }
 
+    if (payload.title === undefined) {
+      payload.title = isValid.title;
+    }
+
+    if (payload.description === undefined) {
+      payload.description = isValid.description;
+    }
+
     if (payload.is_completed === undefined) {
-      payload.is_completed = false;
+      payload.is_completed = isValid.is_completed;
     }
 
     return await update(id, payload);
